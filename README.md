@@ -1,6 +1,7 @@
 # daily-commits
 
-Todo dia um GitHub Action faz de 1 a 3 commits (número aleatório) no arquivo `log.txt`.
+Roda na VPS via cron: todo dia faz de 1 a 3 commits (aleatório) no `log.txt`.
 
-- Horário: 12:00 UTC (09:00 de Brasília). Para mudar, edite o `cron` em `.github/workflows/daily.yml`.
-- Para testar na hora: aba **Actions** → **Commit diário** → **Run workflow**.
+- Cron (VPS): `0 12 * * * /root/daily-commits/commit.sh >> /root/daily-commits/cron.log 2>&1`
+- O script espera de 0 a 3h antes de commitar, então o horário varia entre 09:00 e 12:00 (Brasília).
+- Testar na hora (sem a espera): `ssh vps-denilson "cd ~/daily-commits && sed 's/^sleep \$(( RANDOM % 10800 ))//' commit.sh | bash"`
